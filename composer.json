@@ -1,0 +1,66 @@
+{
+  "name": "ericktucto/touch-pest-testing",
+  "description": "Test a Touch application with Pest: functions like postJson() to send requests without a server",
+  "type": "library",
+  "keywords": [
+    "touch",
+    "testing",
+    "pest",
+    "http",
+    "rest",
+    "api"
+  ],
+  "license": "MIT",
+  "config": {
+    "process-timeout": 0,
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
+    }
+  },
+  "scripts": {
+    "release": "scripts/release.sh",
+    "test": "pest",
+    "lint:php": "phpcs --standard=phpcs.xml",
+    "fix:php": "php-cs-fixer fix",
+    "cs:check": "php-cs-fixer fix --dry-run --diff",
+    "analyse": "psalm --no-cache",
+    "check": [
+      "@test",
+      "@lint:php",
+      "@cs:check",
+      "@analyse"
+    ]
+  },
+  "autoload": {
+    "files": [
+      "src/functions.php"
+    ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Touch\\Testing\\Pest\\Tests\\": "tests/"
+    }
+  },
+  "authors": [
+    {
+      "name": "Erick Tucto",
+      "email": "erick@ericktucto.com"
+    }
+  ],
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "require": {
+    "php": "^8.4",
+    "ericktucto/touch": "^1.12",
+    "ericktucto/touch-phpunit-testing": "^0.1",
+    "pestphp/pest": "^4.0 || ^5.0",
+    "phpunit/phpunit": "^12.0 || ^13.0",
+    "psr/http-message": "^2.0"
+  },
+  "require-dev": {
+    "squizlabs/php_codesniffer": "^4.0",
+    "sirbrillig/phpcs-variable-analysis": "^2.0",
+    "friendsofphp/php-cs-fixer": "^3.94",
+    "vimeo/psalm": "^6.16"
+  }
+}

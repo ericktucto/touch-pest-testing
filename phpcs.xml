@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<ruleset name="Erick Tucto">
+    <description>Coding style of touch-pest-testing.</description>
+
+    <file>src</file>
+    <file>tests</file>
+
+    <!-- Exclude the Composer Vendor directory. -->
+    <exclude-pattern>/vendor/*</exclude-pattern>
+
+    <!-- Exclude the Node Modules directory. -->
+    <exclude-pattern>/node_modules/*</exclude-pattern>
+
+    <!-- Just check php files -->
+    <arg name="extensions" value="php"/>
+
+    <rule ref="PSR12">
+        <!-- php-cs-fixer (PER-CS) is the source of truth for formatting. PER-CS puts empty bodies on the same
+             line (`{}`) and these PSR-12 sniffs reject that. -->
+        <exclude name="Squiz.WhiteSpace.ScopeClosingBrace.ContentBefore"/>
+        <exclude name="Squiz.Functions.MultiLineFunctionDeclaration.BraceOnSameLine"/>
+        <exclude name="PSR2.Classes.ClassDeclaration.OpenBraceNewLine"/>
+        <!-- PER-CS writes `catch (A|B $e)` without spaces. php-cs-fixer checks the spacing of every operator. -->
+        <exclude name="PSR12.Operators.OperatorSpacing"/>
+    </rule>
+
+    <!-- Tests use snake_case method names by project convention. -->
+    <rule ref="PSR1.Methods.CamelCapsMethodName.NotCamelCaps">
+        <exclude-pattern>tests/*</exclude-pattern>
+    </rule>
+
+    <!-- Referenced by path because the phpcs standards installer plugin is not installed. -->
+    <rule ref="./vendor/sirbrillig/phpcs-variable-analysis/VariableAnalysis">
+        <!-- Overrides and callbacks must keep a fixed signature even if a parameter is not used. -->
+        <properties>
+            <property name="allowUnusedFunctionParameters" value="true"/>
+        </properties>
+    </rule>
+</ruleset>
+
