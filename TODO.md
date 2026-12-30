@@ -85,5 +85,6 @@ funcione con Pest 4 y 5; `composer check` esté en verde, también en la CI; y e
 #### Pasos
 
 - [x] 1. El repositorio, las funciones, sus tests y el README.
-- [ ] 2. Quitar el repositorio `path` cuando `touch-phpunit-testing` `v0.1.0` esté en Packagist, y publicar `v0.1.0`
+- [x] 2. Quitar el repositorio `path` cuando `touch-phpunit-testing` `v0.1.0` esté en Packagist, y publicar `v0.1.0`
       (el autor crea el repositorio en GitHub y el paquete en Packagist).
+      Publicada en Packagist como `v0.1.0`, con `touch-phpunit-testing` `v0.1.0` desde Packagist.
